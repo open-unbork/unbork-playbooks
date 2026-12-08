@@ -58,10 +58,18 @@
 - name: "Upgrade | Upgrade packages (safe)"
   ansible.builtin.apt:
     upgrade: safe
+  # apt-listchanges prints whole changelogs (a new kernel's runs to
+  # megabytes) ahead of any dpkg error, which unbork's 1 MB output cap then
+  # cut off. Nobody reads them here; the error is what matters.
+  environment:
+    APT_LISTCHANGES_FRONTEND: none
 
 - name: "Upgrade | Full-upgrade packages"
   ansible.builtin.apt:
     upgrade: full
+  # No changelogs, as above.
+  environment:
+    APT_LISTCHANGES_FRONTEND: none
 
 - name: "Upgrade | Include cleanup tasks"
   ansible.builtin.include_tasks: cleanup.yml
