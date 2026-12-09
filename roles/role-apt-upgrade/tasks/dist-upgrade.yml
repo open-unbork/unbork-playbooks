@@ -74,6 +74,8 @@
     dpkg_options: "force-confdef,force-confold"
   environment:
     DEBIAN_FRONTEND: noninteractive
+    # Whole changelogs would bury a dpkg error (see upgrade.yml).
+    APT_LISTCHANGES_FRONTEND: none
 
 - name: "Dist-upgrade | Re-discover Python interpreter after major upgrade"
   ansible.builtin.raw: command -v python3
